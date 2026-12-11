@@ -1,0 +1,87 @@
+"""FastAPI app exposing the WhatsApp webhook.
+
+    GET  /webhook   Meta's verification handshake
+    POST /webhook   incoming messages (signature-checked, answered in the background)
+    GET  /health    liveness probe for the hosting platform
+
+Run with:  uvicorn app.main:create_app --factory --port 8000
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+
+import httpx
+from fastapi import BackgroundTasks, FastAPI, Request, Response
+from fastapi.responses import PlainTextResponse
+
+from .config import Settings, load_settings
+from .engine import Engine
+from .messages import Incoming
+from .notify import handoff_summary, lead_summary, notify_owner, push_to_sheet
+from .store import Store
+from .whatsapp import WhatsAppClient, parse_webhook, verify_signature
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+log = logging.getLogger("bot")
+
+
+def create_app(settings: Settings | None = None, client: WhatsAppClient | None = None,
+               store: Store | None = None) -> FastAPI:
+    settings = settings or load_settings()
+    store = store or Store(settings.db_path)
+    engine = Engine.from_file(settings.content_file, store, human_pause_hours=settings.human_pause_hours,
+                              session_reset_hours=settings.session_reset_hours)
+    if client is None and settings.whatsapp_enabled:
+        client = WhatsAppClient(settings.access_token, settings.phone_number_id, settings.graph_api_version)
+    http = httpx.AsyncClient(timeout=15)
+
+    app = FastAPI(title="Caribe Digital WhatsApp bot")
+    app.state.store, app.state.engine, app.state.client = store, engine, client
+
+    @app.get("/health")
+    async def health() -> dict:
+        return {"ok": True, "whatsapp": client is not None}
+
+    @app.get("/webhook")
+    async def verify(request: Request) -> Response:
+        q = request.query_params
+        if (q.get("hub.mode") == "subscribe" and settings.verify_token
+                and q.get("hub.verify_token") == settings.verify_token):
+            return PlainTextResponse(q.get("hub.challenge", ""))
+        return Response(status_code=403)
+
+    async def process(inc: Incoming) -> None:
+        if not store.first_time_seen(inc.message_id):
+            return  # Meta retried a webhook we already handled
+        res = engine.handle(inc)
+        if client is not None:
+            await client.mark_read(inc.message_id)
+            for msg in res.replies:
+                await client.send(inc.wa_id, msg)
+        if res.lead:
+            log.info("New lead: %s", res.lead)
+            await push_to_sheet(settings.leads_webhook_url, res.lead, http)
+            await notify_owner(client, settings.owner_wa_id, lead_summary(res.lead))
+        if res.handoff:
+            await notify_owner(client, settings.owner_wa_id, handoff_summary(inc.wa_id, inc.profile_name))
+
+    @app.post("/webhook")
+    async def receive(request: Request, background: BackgroundTasks) -> Response:
+        raw = await request.body()
+        if not verify_signature(settings.app_secret, raw, request.headers.get("X-Hub-Signature-256")):
+            log.warning("Rejected webhook with a bad or missing signature")
+            return Response(status_code=401)
+        try:
+            payload = json.loads(raw)
+        except json.JSONDecodeError:
+            return Response(status_code=400)
+        for inc in parse_webhook(payload):
+            if inc.wa_id == settings.owner_wa_id:
+                continue  # the owner's own messages (e.g. opening the 24h window) never trigger the bot
+            background.add_task(process, inc)
+        return Response(status_code=200)  # answer fast; Meta retries slow or failed deliveries
+
+    return app
+

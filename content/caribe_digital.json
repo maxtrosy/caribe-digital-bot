@@ -1,0 +1,68 @@
+{
+  "business_name": "Caribe Digital Soluciones",
+  "owner_name": "Zahir",
+  "city": "Barranquilla",
+  "hours_text": "Lunes a sábado, 2:00 p.m. a 8:00 p.m.",
+
+  "welcome": "¡Hola{name}! 👋 Bienvenido a *Caribe Digital Soluciones*.\nAyudamos a negocios de Barranquilla a vender más por internet: páginas web, catálogos de WhatsApp, bots de pedidos e inventarios.\n\n🤖 Este chat es un *bot*: así mismo puede atender a los clientes de tu negocio.",
+  "menu_prompt": "¿Qué quieres hacer? Toca *Ver opciones* o escribe el número.",
+  "menu_button": "Ver opciones",
+  "menu_items": [
+    {"id": "servicios", "title": "Servicios y precios", "description": "Paquetes desde $120.000"},
+    {"id": "ejemplos", "title": "Ver ejemplos", "description": "Trabajos y demos en línea"},
+    {"id": "muestra", "title": "Muestra gratis", "description": "Para tu negocio, sin compromiso"},
+    {"id": "humano", "title": "Hablar con Zahir", "description": "Te responde una persona"}
+  ],
+  "menu_text_fallback": "1️⃣ Servicios y precios\n2️⃣ Ver ejemplos\n3️⃣ Pedir una muestra gratis\n4️⃣ Hablar con Zahir\n\nEscribe *menú* en cualquier momento para volver aquí.",
+
+  "services_header": "💼 *Servicios y precios* (precios de lanzamiento, COP):",
+  "services": [
+    {"name": "Perfil en Google Maps", "price": "$120.000", "detail": "Ficha optimizada con fotos, horario y botón de WhatsApp"},
+    {"name": "Catálogo de WhatsApp Business", "price": "$180.000", "detail": "Hasta 40 productos, bienvenida y respuestas rápidas"},
+    {"name": "Paquete Arranque", "price": "$250.000", "detail": "Google Maps + catálogo de WhatsApp"},
+    {"name": "Inventario en Excel / Sheets", "price": "$300.000", "detail": "Entradas, salidas, alertas de stock y reportes"},
+    {"name": "Página web de una sola página", "price": "$550.000", "detail": "Web para celular con botón de WhatsApp"},
+    {"name": "Bot de WhatsApp con menú", "price": "$700.000 + $100.000/mes", "detail": "Como este chat: pedidos, citas y preguntas frecuentes"},
+    {"name": "Paquete Vitrina", "price": "$750.000", "detail": "Web + Google Maps + catálogo de WhatsApp"},
+    {"name": "Web con catálogo", "price": "$1.100.000", "detail": "Productos con precios y pedido directo por WhatsApp"}
+  ],
+  "services_footer": "Todos incluyen 2 rondas de cambios. Pago: 50% para empezar y 50% al entregar.",
+
+  "examples_header": "🖥️ *Algunos trabajos en línea* (desarrollados por Zahir):",
+  "examples": [
+    {"title": "Plataforma web con API y base de datos", "url": "https://aquaguardian-v2.vercel.app"},
+    {"title": "Plataforma de gestión con usuarios y roles", "url": "https://internship-lifecycle-platform.vercel.app"},
+    {"title": "Portafolio", "url": "https://maxtrosy.github.io"}
+  ],
+  "examples_footer": "Y este mismo chat es un ejemplo de bot de WhatsApp 😉",
+
+  "lead_ask_name": "¡Genial! 🎁 Te preparo una *muestra gratis*.\n¿Cómo se llama tu negocio?",
+  "lead_ask_type": "¿Qué tipo de negocio es *{business}*?",
+  "lead_type_button": "Elegir tipo",
+  "business_types": [
+    {"id": "comida", "title": "Comida / restaurante"},
+    {"id": "panaderia", "title": "Panadería / repostería"},
+    {"id": "tienda", "title": "Tienda / ropa"},
+    {"id": "belleza", "title": "Barbería / belleza"},
+    {"id": "salud", "title": "Salud / consultorio"},
+    {"id": "mascotas", "title": "Veterinaria / mascotas"},
+    {"id": "ferreteria", "title": "Ferretería / repuestos"},
+    {"id": "taller", "title": "Taller / lavadero"},
+    {"id": "otro", "title": "Otro"}
+  ],
+  "lead_ask_need": "¿Qué te interesa más?",
+  "lead_need_button": "Elegir servicio",
+  "needs": [
+    {"id": "web", "title": "Página web"},
+    {"id": "catalogo", "title": "Catálogo de WhatsApp"},
+    {"id": "google", "title": "Aparecer en Google"},
+    {"id": "bot", "title": "Bot de WhatsApp"},
+    {"id": "inventario", "title": "Inventario / Excel"},
+    {"id": "nose", "title": "No sé, asesórame"}
+  ],
+  "lead_done": "✅ ¡Listo! Recibí tu solicitud para *{business}*.\nZahir te escribe por aquí en menos de 24 horas para pedirte fotos y precios y armar tu muestra. 🙌\n\n¿Te gustó cómo te atendió este bot? Tu negocio puede tener uno igual 😉",
+
+  "handoff": "👤 Listo, le aviso a Zahir y te responde por aquí lo antes posible ({hours}).\nMientras tanto el bot queda en pausa. Escribe *menú* si quieres volver a las opciones.",
+  "fallback": "No entendí bien 🙈",
+  "after_answer": "¿Algo más? Escribe *menú* para ver las opciones."
+}
