@@ -17,6 +17,7 @@ class Settings:
     # Meta / WhatsApp Cloud API
     access_token: str = ""
     phone_number_id: str = ""
+    waba_id: str = ""
     app_secret: str = ""
     verify_token: str = ""
     graph_api_version: str = "v25.0"
@@ -38,6 +39,7 @@ def load_settings() -> Settings:
     return Settings(
         access_token=env("WA_ACCESS_TOKEN", ""),
         phone_number_id=env("WA_PHONE_NUMBER_ID", ""),
+        waba_id=env("WA_WABA_ID", ""),
         app_secret=env("WA_APP_SECRET", ""),
         verify_token=env("WA_VERIFY_TOKEN", ""),
         graph_api_version=env("WA_GRAPH_API_VERSION", "v25.0"),

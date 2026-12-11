@@ -40,6 +40,16 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
     http = httpx.AsyncClient(timeout=15)
 
     app = FastAPI(title="Caribe Digital WhatsApp bot")
+    app.state.subscribe_result = "not attempted"
+
+    @app.on_event("startup")
+    async def subscribe() -> None:
+        if client is not None and settings.waba_id and hasattr(client, "subscribe_app"):
+            try:
+                app.state.subscribe_result = await client.subscribe_app(settings.waba_id)
+            except httpx.HTTPError as e:
+                app.state.subscribe_result = f"error {e}"
+            log.info("WABA subscribed_apps: %s", app.state.subscribe_result)
     app.state.store, app.state.engine, app.state.client = store, engine, client
 
     @app.get("/health")
@@ -49,7 +59,9 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
                 "configured": {"access_token": bool(settings.access_token),
                                "phone_number_id": bool(settings.phone_number_id),
                                "app_secret": bool(settings.app_secret),
-                               "verify_token": bool(settings.verify_token)}}
+                               "verify_token": bool(settings.verify_token),
+                               "waba_id": bool(settings.waba_id)},
+                "waba_subscription": app.state.subscribe_result}
 
     privacy_file = Path(__file__).resolve().parent.parent / "content" / "privacidad.html"
 

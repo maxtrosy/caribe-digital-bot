@@ -91,6 +91,12 @@ class WhatsAppClient:
             return False
         return True
 
+    async def subscribe_app(self, waba_id: str) -> str:
+        """Subscribe this app to the WhatsApp Business Account so Meta delivers its webhooks to us."""
+        base = self.url.rsplit("/", 2)[0]  # https://graph.facebook.com/<ver>
+        r = await self.http.post(f"{base}/{waba_id}/subscribed_apps", headers=self.headers)
+        return f"{r.status_code} {r.text[:300]}"
+
     async def mark_read(self, message_id: str) -> None:
         if message_id:
             await self.http.post(self.url, headers=self.headers,
