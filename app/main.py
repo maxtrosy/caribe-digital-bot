@@ -2,6 +2,7 @@
 
     GET  /webhook   Meta's verification handshake
     POST /webhook   incoming messages (signature-checked, answered in the background)
+    POST /twilio    incoming messages from Twilio WhatsApp (sandbox demo), answered with TwiML
     GET  /health    liveness probe for the hosting platform
 
 Run with:  uvicorn app.main:create_app --factory --port 8000
@@ -23,6 +24,7 @@ from .engine import Engine
 from .messages import Incoming
 from .notify import handoff_summary, lead_summary, notify_owner, push_to_sheet
 from .store import Store
+from .twilio import parse_form, twiml, verify_twilio_signature
 from .whatsapp import WhatsAppClient, parse_webhook, verify_signature
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -60,7 +62,8 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
                                "phone_number_id": bool(settings.phone_number_id),
                                "app_secret": bool(settings.app_secret),
                                "verify_token": bool(settings.verify_token),
-                               "waba_id": bool(settings.waba_id)},
+                               "waba_id": bool(settings.waba_id),
+                               "twilio_auth_token": bool(settings.twilio_auth_token)},
                 "waba_subscription": app.state.subscribe_result}
 
     privacy_file = Path(__file__).resolve().parent.parent / "content" / "privacidad.html"
@@ -91,6 +94,26 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
             await notify_owner(client, settings.owner_wa_id, lead_summary(res.lead))
         if res.handoff:
             await notify_owner(client, settings.owner_wa_id, handoff_summary(inc.wa_id, inc.profile_name))
+
+    @app.post("/twilio")
+    async def twilio_incoming(request: Request, background: BackgroundTasks) -> Response:
+        form = {k: str(v) for k, v in (await request.form()).items()}
+        base = settings.public_url or f"https://{request.headers.get('host', '')}"
+        url = base + request.url.path + (f"?{request.url.query}" if request.url.query else "")
+        if not verify_twilio_signature(settings.twilio_auth_token, url, form,
+                                       request.headers.get("X-Twilio-Signature")):
+            log.warning("Rejected Twilio webhook with a bad or missing signature")
+            return Response(status_code=403)
+        inc = parse_form(form)
+        if inc is None or not store.first_time_seen(inc.message_id):
+            return Response(twiml([]), media_type="application/xml")
+        res = engine.handle(inc)
+        if res.lead:
+            log.info("New lead: %s", res.lead)
+            background.add_task(push_to_sheet, settings.leads_webhook_url, res.lead, http)
+        if res.handoff:
+            log.info("Handoff requested by +%s (%s)", inc.wa_id, inc.profile_name)
+        return Response(twiml(res.replies), media_type="application/xml")
 
     @app.post("/webhook")
     async def receive(request: Request, background: BackgroundTasks) -> Response:

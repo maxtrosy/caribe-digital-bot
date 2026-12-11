@@ -21,6 +21,9 @@ class Settings:
     app_secret: str = ""
     verify_token: str = ""
     graph_api_version: str = "v25.0"
+    # Twilio WhatsApp (sandbox demo, no Meta business verification needed)
+    twilio_auth_token: str = ""
+    public_url: str = ""  # e.g. https://caribe-digital-bot.onrender.com (used to check Twilio signatures)
     # Bot behaviour
     content_file: Path = ROOT / "content" / "caribe_digital.json"
     db_path: Path = ROOT / "data" / "bot.sqlite3"
@@ -43,6 +46,8 @@ def load_settings() -> Settings:
         app_secret=env("WA_APP_SECRET", ""),
         verify_token=env("WA_VERIFY_TOKEN", ""),
         graph_api_version=env("WA_GRAPH_API_VERSION", "v25.0"),
+        twilio_auth_token=env("TWILIO_AUTH_TOKEN", ""),
+        public_url=env("PUBLIC_URL", "").rstrip("/"),
         content_file=Path(env("BOT_CONTENT_FILE", str(ROOT / "content" / "caribe_digital.json"))),
         db_path=Path(env("BOT_DB_PATH", str(ROOT / "data" / "bot.sqlite3"))),
         owner_wa_id=env("BOT_OWNER_WA_ID", "").lstrip("+").replace(" ", ""),
