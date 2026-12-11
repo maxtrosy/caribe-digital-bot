@@ -102,6 +102,12 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
             payload = json.loads(raw)
         except json.JSONDecodeError:
             return Response(status_code=400)
+        for entry in payload.get("entry", []):
+            for change in entry.get("changes", []):
+                for st in change.get("value", {}).get("statuses", []):
+                    if st.get("status") == "failed":
+                        errs = [(e.get("code"), e.get("title")) for e in st.get("errors", [])]
+                        log.warning("Delivery failed to %s: %s", st.get("recipient_id"), errs)
         for inc in parse_webhook(payload):
             if inc.wa_id == settings.owner_wa_id:
                 continue  # the owner's own messages (e.g. opening the 24h window) never trigger the bot
