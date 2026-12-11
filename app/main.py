@@ -14,7 +14,9 @@ import logging
 
 import httpx
 from fastapi import BackgroundTasks, FastAPI, Request, Response
-from fastapi.responses import PlainTextResponse
+from pathlib import Path
+
+from fastapi.responses import HTMLResponse, PlainTextResponse
 
 from .config import Settings, load_settings
 from .engine import Engine
@@ -48,6 +50,12 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
                                "phone_number_id": bool(settings.phone_number_id),
                                "app_secret": bool(settings.app_secret),
                                "verify_token": bool(settings.verify_token)}}
+
+    privacy_file = Path(__file__).resolve().parent.parent / "content" / "privacidad.html"
+
+    @app.get("/privacidad", response_class=HTMLResponse)
+    async def privacy() -> str:
+        return privacy_file.read_text(encoding="utf-8")
 
     @app.get("/webhook")
     async def verify(request: Request) -> Response:
