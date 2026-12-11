@@ -42,7 +42,12 @@ def create_app(settings: Settings | None = None, client: WhatsAppClient | None =
 
     @app.get("/health")
     async def health() -> dict:
-        return {"ok": True, "whatsapp": client is not None}
+        # booleans only: never echo secret values
+        return {"ok": True, "whatsapp": client is not None,
+                "configured": {"access_token": bool(settings.access_token),
+                               "phone_number_id": bool(settings.phone_number_id),
+                               "app_secret": bool(settings.app_secret),
+                               "verify_token": bool(settings.verify_token)}}
 
     @app.get("/webhook")
     async def verify(request: Request) -> Response:
