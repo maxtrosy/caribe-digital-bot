@@ -1,0 +1,207 @@
+[
+ {
+  "from": "user",
+  "kind": "type",
+  "text": "Hola",
+  "choice": ""
+ },
+ {
+  "from": "bot",
+  "type": "text",
+  "body": "¡Hola, Carlos! 👋 Bienvenido a *Caribe Digital Soluciones*.\nAyudamos a negocios de Barranquilla a vender más por internet: páginas web, catálogos de WhatsApp, bots de pedidos e inventarios.\n\n🤖 Este chat es un *bot*: así mismo puede atender a los clientes de tu negocio."
+ },
+ {
+  "from": "bot",
+  "type": "list",
+  "body": "¿Qué quieres hacer? Toca *Ver opciones* o escribe el número.\n\n1️⃣ Servicios y precios\n2️⃣ Ver ejemplos\n3️⃣ Pedir una muestra gratis\n4️⃣ Hablar con Zahir\n\nEscribe *menú* en cualquier momento para volver aquí.",
+  "button": "Ver opciones",
+  "options": [
+   {
+    "id": "servicios",
+    "title": "Servicios y precios",
+    "description": "Paquetes desde $120.000"
+   },
+   {
+    "id": "ejemplos",
+    "title": "Ver ejemplos",
+    "description": "Trabajos y demos en línea"
+   },
+   {
+    "id": "muestra",
+    "title": "Muestra gratis",
+    "description": "Para tu negocio, sin compromiso"
+   },
+   {
+    "id": "humano",
+    "title": "Hablar con Zahir",
+    "description": "Te responde una persona"
+   }
+  ]
+ },
+ {
+  "from": "user",
+  "kind": "tap",
+  "text": "Servicios y precios",
+  "choice": "servicios"
+ },
+ {
+  "from": "bot",
+  "type": "text",
+  "body": "💼 *Servicios y precios* (precios de lanzamiento, COP):\n\n• *Perfil en Google Maps*: $120.000\n   _Ficha optimizada con fotos, horario y botón de WhatsApp_\n• *Catálogo de WhatsApp Business*: $180.000\n   _Hasta 40 productos, bienvenida y respuestas rápidas_\n• *Paquete Arranque*: $250.000\n   _Google Maps + catálogo de WhatsApp_\n• *Inventario en Excel / Sheets*: $300.000\n   _Entradas, salidas, alertas de stock y reportes_\n• *Página web de una sola página*: $550.000\n   _Web para celular con botón de WhatsApp_\n• *Bot de WhatsApp con menú*: $700.000 + $100.000/mes\n   _Como este chat: pedidos, citas y preguntas frecuentes_\n• *Paquete Vitrina*: $750.000\n   _Web + Google Maps + catálogo de WhatsApp_\n• *Web con catálogo*: $1.100.000\n   _Productos con precios y pedido directo por WhatsApp_\n\nTodos incluyen 2 rondas de cambios. Pago: 50% para empezar y 50% al entregar."
+ },
+ {
+  "from": "bot",
+  "type": "buttons",
+  "body": "¿Algo más? Escribe *menú* para ver las opciones.",
+  "options": [
+   {
+    "id": "muestra",
+    "title": "Muestra gratis"
+   },
+   {
+    "id": "humano",
+    "title": "Hablar con Zahir"
+   },
+   {
+    "id": "menu",
+    "title": "Ver menú"
+   }
+  ]
+ },
+ {
+  "from": "user",
+  "kind": "tap",
+  "text": "Muestra gratis",
+  "choice": "muestra"
+ },
+ {
+  "from": "bot",
+  "type": "text",
+  "body": "¡Genial! 🎁 Te preparo una *muestra gratis*.\n¿Cómo se llama tu negocio?"
+ },
+ {
+  "from": "user",
+  "kind": "type",
+  "text": "Panadería La Esquina",
+  "choice": ""
+ },
+ {
+  "from": "bot",
+  "type": "list",
+  "body": "¿Qué tipo de negocio es *Panadería La Esquina*?\n\n1. Comida / restaurante\n2. Panadería / repostería\n3. Tienda / ropa\n4. Barbería / belleza\n5. Salud / consultorio\n6. Veterinaria / mascotas\n7. Ferretería / repuestos\n8. Taller / lavadero\n9. Otro",
+  "button": "Elegir tipo",
+  "options": [
+   {
+    "id": "comida",
+    "title": "Comida / restaurante",
+    "description": ""
+   },
+   {
+    "id": "panaderia",
+    "title": "Panadería / repostería",
+    "description": ""
+   },
+   {
+    "id": "tienda",
+    "title": "Tienda / ropa",
+    "description": ""
+   },
+   {
+    "id": "belleza",
+    "title": "Barbería / belleza",
+    "description": ""
+   },
+   {
+    "id": "salud",
+    "title": "Salud / consultorio",
+    "description": ""
+   },
+   {
+    "id": "mascotas",
+    "title": "Veterinaria / mascotas",
+    "description": ""
+   },
+   {
+    "id": "ferreteria",
+    "title": "Ferretería / repuestos",
+    "description": ""
+   },
+   {
+    "id": "taller",
+    "title": "Taller / lavadero",
+    "description": ""
+   },
+   {
+    "id": "otro",
+    "title": "Otro",
+    "description": ""
+   }
+  ]
+ },
+ {
+  "from": "user",
+  "kind": "tap",
+  "text": "Panadería / repostería",
+  "choice": "panaderia"
+ },
+ {
+  "from": "bot",
+  "type": "list",
+  "body": "¿Qué te interesa más?\n\n1. Página web\n2. Catálogo de WhatsApp\n3. Aparecer en Google\n4. Bot de WhatsApp\n5. Inventario / Excel\n6. No sé, asesórame",
+  "button": "Elegir servicio",
+  "options": [
+   {
+    "id": "web",
+    "title": "Página web",
+    "description": ""
+   },
+   {
+    "id": "catalogo",
+    "title": "Catálogo de WhatsApp",
+    "description": ""
+   },
+   {
+    "id": "google",
+    "title": "Aparecer en Google",
+    "description": ""
+   },
+   {
+    "id": "bot",
+    "title": "Bot de WhatsApp",
+    "description": ""
+   },
+   {
+    "id": "inventario",
+    "title": "Inventario / Excel",
+    "description": ""
+   },
+   {
+    "id": "nose",
+    "title": "No sé, asesórame",
+    "description": ""
+   }
+  ]
+ },
+ {
+  "from": "user",
+  "kind": "tap",
+  "text": "Bot de WhatsApp",
+  "choice": "bot"
+ },
+ {
+  "from": "bot",
+  "type": "text",
+  "body": "✅ ¡Listo! Recibí tu solicitud para *Panadería La Esquina*.\nZahir te escribe por aquí en menos de 24 horas para pedirte fotos y precios y armar tu muestra. 🙌\n\n¿Te gustó cómo te atendió este bot? Tu negocio puede tener uno igual 😉"
+ },
+ {
+  "from": "system",
+  "type": "lead",
+  "lead": {
+   "wa_id": "573000000000",
+   "profile_name": "Carlos Pérez",
+   "business": "Panadería La Esquina",
+   "business_type": "Panadería / repostería",
+   "need": "Bot de WhatsApp"
+  }
+ }
+]

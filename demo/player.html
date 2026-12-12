@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0b141a}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(160deg,#075e54,#0b3d3a 60%,#062925);color:#fff;padding:48px;transition:opacity .6s}
+.logo{width:120px;height:120px;border-radius:50%;background:#fff;color:#075e54;font-size:72px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:28px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card h1{font-size:38px;line-height:1.15;margin-bottom:18px}
+.card p{font-size:24px;line-height:1.4;opacity:.92}
+.card .big{font-size:34px;font-weight:700;margin-top:26px;background:#25d366;color:#053b2f;padding:14px 26px;border-radius:40px}
+.card .small{font-size:20px;margin-top:22px;opacity:.8}
+.hidden{opacity:0;pointer-events:none}
+#phone{position:absolute;inset:0;display:flex;flex-direction:column;background:#efeae2}
+header{height:86px;background:#075e54;color:#fff;display:flex;align-items:center;padding:0 18px;gap:14px;flex:none}
+header .av{width:52px;height:52px;border-radius:50%;background:#fff;color:#075e54;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+header .nm{font-size:22px;font-weight:600}
+header .st{font-size:16px;opacity:.85}
+#chat{flex:1;overflow:hidden;padding:16px 14px 8px;display:flex;flex-direction:column;gap:8px;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1.5px,transparent 1.5px);background-size:22px 22px}
+.msg{max-width:84%;padding:9px 12px 20px;border-radius:12px;font-size:19px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.13);
+  animation:pop .25s ease-out;white-space:normal;min-width:150px;word-wrap:break-word;color:#111b21}
+.msg .tm{position:absolute;right:10px;bottom:4px;font-size:12px;color:#667781}
+.bot{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.user{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.msg a{color:#027eb5;text-decoration:none}
+.listbtn{border-top:1px solid #e9edef;margin:10px -12px -12px;padding:12px 0 4px;text-align:center;color:#008069;font-weight:600;font-size:19px}
+.btns{align-self:flex-start;max-width:84%;display:flex;flex-direction:column;gap:5px;margin-top:-4px}
+.btns div{background:#fff;color:#008069;text-align:center;padding:11px 14px;border-radius:10px;font-weight:600;font-size:18px;box-shadow:0 1px 1px rgba(0,0,0,.13);transition:background .2s}
+.btns div.on{background:#c9efe7}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:14px 18px;display:flex;gap:6px}
+.typing i{width:9px;height:9px;border-radius:50%;background:#8696a0;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+#bar{height:76px;flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f0f2f5}
+#input{flex:1;height:52px;border-radius:26px;background:#fff;display:flex;align-items:center;padding:0 20px;font-size:20px;color:#111b21}
+#input.empty{color:#8696a0}
+#send{width:52px;height:52px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);
+  padding:18px 22px 26px;transform:translateY(105%);transition:transform .35s ease}
+#sheet.open{transform:none}
+#sheet h3{text-align:center;font-size:21px;margin-bottom:12px;color:#111b21}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0f2f5;font-size:19px;color:#111b21}
+.opt small{display:block;color:#667781;font-size:15px}
+.opt .r{width:22px;height:22px;border-radius:50%;border:2px solid #8696a0;flex:none}
+.opt.on{background:#e7f8f3}.opt.on .r{border:7px solid #00a884}
+#toast{position:absolute;left:24px;right:24px;top:104px;background:#111b21;color:#fff;border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.35;
+  transform:translateY(-30px);opacity:0;transition:transform .4s ease,opacity .4s ease;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#toast.show{transform:none;opacity:1}
+#tag{position:absolute;right:14px;bottom:88px;background:rgba(7,94,84,.9);color:#fff;font-size:15px;padding:6px 12px;border-radius:14px}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@keyframes bl{0%,100%{opacity:.3}50%{opacity:1}}
+</style></head><body>
+<div id="phone">
+  <header><div class="av">C</div><div><div class="nm">Caribe Digital Soluciones</div><div class="st" id="st">en línea</div></div></header>
+  <div id="chat"></div>
+  <div id="bar"><div id="input" class="empty">Escribe un mensaje</div><div id="send">➤</div></div>
+  <div id="tag">🤖 Respuestas 100% automáticas</div>
+  <div id="sheet"><h3 id="sheetTitle"></h3><div id="opts"></div></div>
+  <div id="toast"></div>
+</div>
+<div class="card" id="intro">
+  <div class="logo">C</div>
+  <h1>Caribe Digital Soluciones</h1>
+  <p>Así atiende un <b>bot de WhatsApp</b> a los clientes de tu negocio, las 24 horas, sin que tengas que estar pegado al celular.</p>
+</div>
+<div class="card hidden" id="outro">
+  <div class="logo">C</div>
+  <h1>¿Quieres uno así para tu negocio?</h1>
+  <p>Menú, precios, pedidos, citas y datos de clientes. Todo automático.</p>
+  <div class="big">+57 350 228 3706</div>
+  <div class="small">Escríbenos por WhatsApp · Caribe Digital Soluciones</div>
+</div>
+<script>
+const EVENTS = __EVENTS__;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const chat = document.getElementById('chat');
+let clock = 9 * 60 + 41;
+const now = () => { clock++; return `${Math.floor(clock/60)}:${String(clock%60).padStart(2,'0')} a. m.`; };
+function fmt(s) {
+  s = s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  s = s.replace(/(https?:\/\/[^\s]+|[a-z0-9-]+\.(?:vercel\.app|github\.io)[^\s]*)/g, '<a>$1</a>');
+  s = s.replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|\s)_([^_\n]+)_/g, '$1<i>$2</i>');
+  return s.replace(/\n/g, '<br>');
+}
+async function scrollDown(slow) {
+  const target = chat.scrollHeight - chat.clientHeight;
+  const start = chat.scrollTop, dist = target - start;
+  if (dist <= 0) return;
+  const steps = slow ? Math.min(140, Math.ceil(dist / 4)) : 18;
+  for (let i = 1; i <= steps; i++) { chat.scrollTop = start + dist * (i / steps); await sleep(16); }
+}
+function add(el) { chat.appendChild(el); }
+function bubble(cls, html) {
+  const d = document.createElement('div'); d.className = 'msg ' + cls;
+  d.innerHTML = html + `<span class="tm">${now()}${cls === 'user' ? ' <span style="color:#53bdeb">✓✓</span>' : ''}</span>`;
+  return d;
+}
+async function typing(ms) {
+  document.getElementById('st').textContent = 'escribiendo…';
+  const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+  add(t); await scrollDown(); await sleep(ms); t.remove();
+  document.getElementById('st').textContent = 'en línea';
+}
+async function userType(text) {
+  const inp = document.getElementById('input'); inp.classList.remove('empty'); inp.textContent = '';
+  for (const ch of text) { inp.textContent += ch; await sleep(70); }
+  await sleep(350); inp.textContent = 'Escribe un mensaje'; inp.classList.add('empty');
+  add(bubble('user', fmt(text))); await scrollDown();
+}
+let lastList = null, lastBtns = null;
+async function userTap(ev) {
+  if (lastBtns && lastBtns.opts.some(o => o.id === ev.choice)) {
+    const b = [...lastBtns.el.children].find(x => x.dataset.id === ev.choice);
+    b.classList.add('on'); await sleep(700); b.classList.remove('on');
+  } else if (lastList) {
+    document.getElementById('sheetTitle').textContent = lastList.button;
+    const box = document.getElementById('opts'); box.innerHTML = '';
+    for (const o of lastList.options) {
+      const d = document.createElement('div'); d.className = 'opt'; d.dataset.id = o.id;
+      d.innerHTML = `<div>${o.title}${o.description ? `<small>${o.description}</small>` : ''}</div><div class="r"></div>`;
+      box.appendChild(d);
+    }
+    const sheet = document.getElementById('sheet'); sheet.classList.add('open'); await sleep(1300);
+    const pick = [...box.children].find(x => x.dataset.id === ev.choice); pick.classList.add('on'); await sleep(900);
+    sheet.classList.remove('open'); await sleep(400);
+  }
+  add(bubble('user', fmt(ev.text))); await scrollDown();
+}
+async function botSay(ev) {
+  const len = (ev.body || '').length;
+  await typing(Math.min(1600, 600 + len * 4));
+  if (ev.type === 'list') {
+    const b = bubble('bot', fmt(ev.body) + `<div class="listbtn">☰ ${ev.button}</div>`);
+    add(b); lastList = ev; lastBtns = null;
+  } else if (ev.type === 'buttons') {
+    add(bubble('bot', fmt(ev.body)));
+    const w = document.createElement('div'); w.className = 'btns';
+    for (const o of ev.options) { const d = document.createElement('div'); d.dataset.id = o.id; d.textContent = o.title; w.appendChild(d); }
+    add(w); lastBtns = { el: w, opts: ev.options };
+  } else {
+    add(bubble('bot', fmt(ev.body)));
+  }
+  await scrollDown(len > 400);
+  await sleep(Math.min(4200, 1100 + len * 9));
+}
+async function toast(lead) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `🔔 <b>Aviso al dueño del negocio</b><br>Nuevo cliente: ${lead.business}<br>Le interesa: ${lead.need} · ${lead.profile_name}`;
+  t.classList.add('show'); await sleep(3600); t.classList.remove('show'); await sleep(500);
+}
+(async () => {
+  await sleep(4200);
+  document.getElementById('intro').classList.add('hidden'); await sleep(900);
+  for (const ev of EVENTS) {
+    if (ev.from === 'user') { ev.kind === 'type' ? await userType(ev.text) : await userTap(ev); await sleep(500); }
+    else if (ev.from === 'bot') await botSay(ev);
+    else if (ev.type === 'lead') await toast(ev.lead);
+  }
+  await sleep(800);
+  document.getElementById('outro').classList.remove('hidden'); await sleep(5500);
+  window.DONE = true;
+})();
+</script></body></html>
